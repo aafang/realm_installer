@@ -58,6 +58,10 @@ if [ ! -f /etc/realm/config.toml ]; then
 [network]
 no_tcp = false
 use_udp = true
+
+[[endpoints]]
+listen = "0.0.0.0:51000"
+remote = "1.1.1.1:443"
 EOF
   echo "已创建默认配置文件 /etc/realm/config.toml（可手动编辑添加 endpoints 等）"
 else
