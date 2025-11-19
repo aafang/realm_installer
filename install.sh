@@ -35,7 +35,7 @@ esac
 
 # 获取最新版本（通过代理或直连）
 API_URL="${PROXY}https://api.github.com/repos/zhboner/realm/releases/latest"
-VERSION=$(curl -s "$API_URL" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
+VERSION=$(curl -sL "$API_URL" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
 if [ -z "$VERSION" ]; then
   echo "获取最新版本失败，请检查网络或代理设置。"
   exit 1
